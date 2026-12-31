@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^8.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/pondersource-lws-heroku/^1.0.0/components/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "comment": "Keeps all documents and all data of the server itself in Postgres.",
+      "@id": "urn:solid-server:default:ResourceStore_Backend",
+      "@type": "DataAccessorBasedStore",
+      "identifierStrategy": { "@id": "urn:solid-server:default:IdentifierStrategy" },
+      "auxiliaryStrategy": { "@id": "urn:solid-server:default:AuxiliaryStrategy" },
+      "accessor": {
+        "@id": "urn:pondersource:lws:PostgresDataAccessor",
+        "@type": "PostgresDataAccessor",
+        "connectionVariable": "DATABASE_URL"
+      },
+      "metadataStrategy": { "@id": "urn:solid-server:default:MetadataStrategy" }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# The root holds everybody's storage. Nobody can read, list or write here directly.
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+
+<#nobody> a acl:Authorization;
+  acl:accessTo <./>.

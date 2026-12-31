@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^8.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/asynchronous-handlers/^1.0.0/components/context.jsonld"
+  ],
+  "import": [
+    "css:config/app/init/default.json",
+    "css:config/app/init/initializers/root.json"
+  ],
+  "@graph": [
+    {
+      "comment": "Gives the root an access document. Without one, every address outside a storage answers with error 500.",
+      "@id": "urn:solid-server:default:PrimaryParallelInitializer",
+      "@type": "ParallelHandler",
+      "handlers": [{ "@id": "urn:solid-server:default:RootInitializer" }]
+    },
+    {
+      "@id": "urn:solid-server:default:RootFolderGenerator",
+      "@type": "StaticFolderGenerator",
+      "templateFolder": "templates/root"
+    },
+    {
+      "comment": "The front page.",
+      "@id": "urn:solid-server:default:StaticAssetHandler",
+      "@type": "StaticAssetHandler",
+      "assets": [
+        {
+          "@id": "urn:solid-server:default:RootStaticAsset",
+          "@type": "StaticAssetEntry",
+          "relativeUrl": "/",
+          "filePath": "templates/pages/index.html"
+        }
+      ]
+    }
+  ]
+}

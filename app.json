@@ -1,0 +1,11 @@
+{
+  "name": "Linked Web Storage server",
+  "description": "Community Solid Server with Linked Web Storage, keeping everything in Postgres",
+  "env": {
+    "BASE_URL": { "description": "Public address of this server, with https and a slash at the end. Choose it once: it is part of every account and storage.", "value": "https://lws.pondersource.com/" },
+    "SIGNUP": { "description": "\"open\" lets anyone create an account, \"closed\" nobody", "value": "closed" }
+  },
+  "addons": [{ "plan": "heroku-postgresql:essential-0" }],
+  "formation": { "web": { "quantity": 1, "size": "basic" } },
+  "buildpacks": [{ "url": "heroku/nodejs" }]
+}
