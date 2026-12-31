@@ -13,7 +13,7 @@ server therefore keeps documents, accounts and signing keys in Postgres
 
 ## Put it on Heroku
 
-1. Create an app from this repository. `app.json` asks for a Basic dyno and the
+1. [Create an app from this repository](https://dashboard.heroku.com/new?template=https://github.com/pondersource/lws-server-heroku). `app.json` asks for a Basic dyno and the
    Postgres plan Essential-0, together about $12 a month.
 2. Set `BASE_URL` to the address people will use. Choose it once: it is part of
    every account and storage.
@@ -75,3 +75,8 @@ build && npm pack --ignore-scripts`), because that version is not on npm. It is
 the version that the LWS tests of our remoteStorage.js use. The separate plugin
 at jeswr/LinkedWebStorage does not work with our apps yet: at `a2627f54` it has
 no `/.well-known/oauth-protected-resource`, which remoteStorage.js needs.
+
+## License
+
+[MIT](LICENSE). The Community Solid Server in `vendor/` is also MIT, with its
+own notice in `vendor/LICENSE-community-server.md`.
